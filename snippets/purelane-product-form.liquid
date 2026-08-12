@@ -1,0 +1,10 @@
+{% comment %}Reusable Shopify add-to-cart form for Purelane product cards.{% endcomment %}
+{% if product %}
+<form method="post" action="{{ routes.cart_add_url }}" class="purelane-add-form">
+  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+  <input type="hidden" name="quantity" value="1">
+  <button class="btn btn-ghost btn-sm" type="submit" {% unless product.available %}disabled{% endunless %}>
+    {% if product.available %}Add to cart{% else %}Sold out{% endif %}
+  </button>
+</form>
+{% endif %}

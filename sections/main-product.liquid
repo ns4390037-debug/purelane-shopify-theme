@@ -1,0 +1,27 @@
+<section class="sec" data-scene="3">
+  <div class="wrap">
+    <div class="glass product-page">
+      <div class="product-page-media">
+        {% if product.featured_image %}
+          {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'eager', widths: '450,700,900', alt: product.featured_image.alt | escape }}
+        {% else %}<div class="product-placeholder">Purelane</div>{% endif %}
+      </div>
+      <div class="product-page-info">
+        <span class="kicker">Purelane</span>
+        <h1 class="d2">{{ product.title }}</h1>
+        <div class="pr"><strong>{{ product.selected_or_first_available_variant.price | money }}</strong>{% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}<s>{{ product.selected_or_first_available_variant.compare_at_price | money }}</s>{% endif %}</div>
+        <div class="body-s">{{ product.description }}</div>
+        {% form 'product', product, class: 'product-form' %}
+          {% unless product.has_only_default_variant %}
+            <label for="ProductSelect-{{ section.id }}">Variant</label>
+            <select id="ProductSelect-{{ section.id }}" name="id">
+              {% for variant in product.variants %}<option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>{{ variant.title }} — {{ variant.price | money }}</option>{% endfor %}
+            </select>
+          {% else %}<input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">{% endunless %}
+          <button class="btn btn-primary" type="submit" {% unless product.available %}disabled{% endunless %}>{% if product.available %}Add to cart{% else %}Sold out{% endif %}</button>
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}{"name":"Product","settings":[],"presets":[{"name":"Product"}]}{% endschema %}

@@ -1,0 +1,4 @@
+<section class="sec" data-scene="3"><div class="wrap"><div class="panel-head"><span class="kicker">Purelane collection</span><h1 class="d2">{{ collection.title }}</h1></div><div class="shelf">
+{% for product in collection.products %}<article class="glass card"><div class="shot">{% if product.featured_image %}{{ product.featured_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: product.featured_image.alt | default: product.title | escape }}{% endif %}</div><h4>{{ product.title }}</h4><div class="pr"><strong>{{ product.price | money }}</strong>{% if product.compare_at_price > product.price %}<s>{{ product.compare_at_price | money }}</s>{% endif %}</div>{% render 'purelane-product-form', product: product %}</article>{% endfor %}
+</div></div></section>
+{% schema %}{"name":"Collection products","settings":[],"presets":[{"name":"Collection products"}]}{% endschema %}

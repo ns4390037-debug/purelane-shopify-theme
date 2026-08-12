@@ -1,0 +1,36 @@
+[
+  {
+    "name": "Theme information",
+    "settings": [
+      {
+        "type": "text",
+        "id": "theme_name",
+        "label": "Theme name",
+        "default": "Purelane Dawn Assignment"
+      },
+      {
+        "type": "text",
+        "id": "theme_version",
+        "label": "Theme version",
+        "default": "1.0.0"
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "brand_teal",
+        "label": "Brand teal",
+        "default": "#00706a"
+      },
+      {
+        "type": "color",
+        "id": "brand_accent",
+        "label": "Brand accent",
+        "default": "#b8701c"
+      }
+    ]
+  }
+]

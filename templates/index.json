@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "purelanehome": {
+      "type": "purelane-homepage",
+      "settings": {
+        "product_collection": "all",
+        "announcement": "Free shipping on every bundle across India",
+        "show_sticky_cta": true,
+        "brand_subtitle": "Clean, simply"
+      }
+    }
+  },
+  "order": [
+    "purelanehome"
+  ]
+}

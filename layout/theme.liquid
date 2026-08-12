@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eee7fb">
+  <title>{{ page_title }}{% unless page_title contains shop.name %} — {{ shop.name }}{% endunless %}</title>
+  <meta name="description" content="{{ page_description | default: shop.description | escape }}">
+  {{ content_for_header }}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  {{ 'purelane.css' | asset_url | stylesheet_tag }}
+</head>
+<body class="template-{{ request.page_type | handle }}">
+  <a class="visually-hidden" href="#MainContent">Skip to content</a>
+  {% sections 'header-group' %}
+  <main id="MainContent">{{ content_for_layout }}</main>
+  {% sections 'footer-group' %}
+  {{ 'purelane.js' | asset_url | script_tag }}
+</body>
+</html>
